@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saman's Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --light-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --light-card-bg: rgba(255, 255, 255, 0.9);
+            --light-text: #2c3e50;
+            --light-accent: #f39c12;
+            --light-secondary: #3498db;
+            --light-shadow: rgba(0, 0, 0, 0.1);
+            /* Common variables */
+            --transition-speed: 0.5s;
+            --border-radius: 12px;
+            --card-shadow: 0 10px 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: var(--light-bg);
+            color: var(--light-text);
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+ 
+
+        /* Background animations */
+        .sky-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--light-accent);
+        }
+
+
+       
+     
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+            background: var(--light-card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow) var(--light-shadow);
+        }
+
+ 
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .time-greeting {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--light-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--light-accent);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--light-card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow) var(--light-shadow);
+            transition: transform 0.3s ease;
+            margin: 20px;
+        }
+
+        .project-img {
+            height: 200px;
+            background: linear-gradient(45deg, var(--light-secondary), var(--light-accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* About */
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .about-card {
+            background: var(--light-card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--card-shadow) var(--light-shadow);
+            max-width: 800px;
+            width: 100%;
+        }
+
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill {
+            background: var(--light-secondary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Contact */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--light-card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow) var(--light-shadow);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .submit-btn {
+            background: var(--light-accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid #ddd;
+        }
+
+        body.night-mode footer {
+            border-top: 1px solid #444;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: var(--light-text);
+            font-size: 1.5rem;
+        }
+
+    </style>
+</head>
+<body>
+    
+    
+    <div class="container">
+        <header>
+            <div class="logo">Portfo<span>lio</span></div>
+        </header>
+        
+        <section class="hero">
+            <h1>I'm Saman, a Creative Developer</h1>
+            <p>I create beautiful, functional web experiences that adapt to your environment and time of day.</p>
+            <div class="time-greeting" id="time-greeting">
+                <span id="greeting-text">Good Morning</span>
+                <span id="greeting-emoji">🌞</span>
+            </div>
+            <a href="#contact" class="cta-button">Get in Touch</a>
+        </section>
+        
+        <section id="projects">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/shoping_web.png" alt="web_pic" width="100%" height="100%">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Ecommerce Website</h3>
+                        <p>A responsive web app for discovering and planning travel adventures.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/portfolio_web.png" alt="web_pic" width="100%" height="100%">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Portfolio Website</h3>
+                        <p>An interactive music player with visualizations and playlist management.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/form_table.png" alt="web_pic" width="100%" height="100%">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Form & Table Web</h3>
+                        <p>Dashboard for visualizing complex data sets with interactive charts.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/glint_web.png" alt="web_pic" width="100%" height="100%">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Glint Website</h3>
+                        <p>A responsive web app for discovering and planning travel adventures.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/travel_web.png" alt="web_pic" width="100%" height="100%">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Travel Website</h3>
+                        <p>An interactive music player with visualizations and playlist management.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/car_rental.png" alt="web_pic" width="100%" height="100%">
+
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Car Rental Web</h3>
+                        <p>Dashboard for visualizing complex data sets with interactive charts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-card">
+                    <p>Hello! I'm a front-end developer with a passion for creating immersive web experiences. I specialize in responsive design, interactive elements, and creative coding.</p>
+                    <p>With over 2 months of experience, I've worked with startups and established companies to bring their digital visions to life.</p>
+                    <div class="skills">
+                        <span class="skill">HTML</span>
+                        <span class="skill">CSS</span>
+                        <span class="skill">JavaScript</span>
+                        <span class="skill">Bootsrap</span>
+                        <span class="skill">Responsive Website</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact">
+            <h2 class="section-title">Get In Touch</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Your email">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Your message"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </section>
+        
+        <footer>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+              </div>
+            <p>&copy; 2025 Saman Portfolio. All rights reserved.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
